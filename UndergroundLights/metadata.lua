@@ -8,7 +8,7 @@ return PlaceObj('ModDef', {
 	'id', "UndergroundLightsTnt",
 	'author', "Tntdruid",
 	'version_major', 1,
-	'version', 1,
+	'version', 3,
 	'lua_revision', 350453,
 	'saved_with_revision', 413407,
 	'code', {
@@ -19,4 +19,10 @@ return PlaceObj('ModDef', {
 		PerTrip = 10,
 		Reserve = 0,
 	},
+	'saved', 1798230883,
+	'code_hash', -5882532560570967293,
+	'data_size', 53035,
+	'pdx_id', 174172,
+	'pdx_version', "1",
+	'steam_id', "3863151057",
 })

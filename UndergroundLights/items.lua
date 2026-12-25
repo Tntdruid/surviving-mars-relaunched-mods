@@ -3,7 +3,6 @@ return {
 		'name', "Reserve",
 		'DisplayName', "Polymers to keep",
 		'Help', "No new light is started when fewer Polymers than this would be left underground.",
-		'DefaultValue', 0,
 		'MaxValue', 200,
 		'StepSize', 5,
 	}),
@@ -14,7 +13,6 @@ return {
 		'DefaultValue', 10,
 		'MinValue', 1,
 		'MaxValue', 50,
-		'StepSize', 1,
 	}),
 	PlaceObj('ModItemOptionToggle', {
 		'name', "AnySponsor",
