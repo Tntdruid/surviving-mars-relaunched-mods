@@ -62,3 +62,7 @@ The tests run outside the game with Lua 5.4, from the mod's folder:
 cd MoveBuilding
 lua tools/test_savegame.lua Code/MoveBuilding.lua
 ```
+
+## License
+
+[MIT](LICENSE)
