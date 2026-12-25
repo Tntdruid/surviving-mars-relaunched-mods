@@ -1,0 +1,28 @@
+return PlaceObj('ModDef', {
+	'title', "Maintenance and Salvage",
+	'description', "<style ModManagerHeading1>Maintenance and Salvage</style>\nChoose what building maintenance costs, how fast buildings deteriorate and how much you get back when you salvage them.\n\nThe mod starts with the values of the base game. Change them in Options – Mod Options, also in the middle of a game.\n\n<style ModManagerHeading2>Options</style>\n\n- <style ModManagerDetailsBold>Maintenance cost</style> (0–300%, base game 100%): how much of the maintenance resource a repair needs. At 0% repairs are free, but a Drone still has to do the work.\n- <style ModManagerDetailsBold>Deterioration speed</style> (0–300%, base game 100%): how fast buildings deteriorate, from age and from dust. At 0% they no longer deteriorate.\n- <style ModManagerDetailsBold>Salvage refund</style> (0–100%, base game 50%): how much of a building's cost, upgrades included, you get back.\n\n<style ModManagerHeading2>Examples</style>\n\n- <style ModManagerDetailsBold>No maintenance:</style> set Deterioration speed to 0%.\n- <style ModManagerDetailsBold>Everything back:</style> set Salvage refund to 100%.\n- <style ModManagerDetailsBold>Harder game:</style> set Maintenance cost and Deterioration speed to 200% and Salvage refund to 0%.\n\n<style ModManagerHeading2>Good to know</style>\n\n- A new maintenance cost counts from a building's next maintenance. At 0%, buildings that are waiting for resources stop waiting at once.\n- Without deterioration, wear that is already there stays until it is cleaned or repaired. Disasters and story events can still break buildings.\n- Repairs demanded by a story event cost what the event says.\n- Technologies that raise the salvage refund still count, but you never get back more than the building cost.\n- Rovers, Drones, cables and pipes are not changed.\n- Works with new games and savegames, and can be removed at any time.\n\n<style ModManagerHeading3>More mods by me</style>\n\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861842163>Accumulator Upgrades</h>: Research better batteries, and send power across Mars without cables.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861094964>Minimap</h>: Adds a small map of your colony to the screen.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859590239>Mod Options Button</h>: Adds a MOD OPTIONS button right after OPTIONS, so you no longer have to go through Options – Mod Options.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859532259>Move Building</h>: Move a building by placing it again elsewhere.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862253806>Research Path</h>: Shift+click a technology on the research screen to add it to the wishlist together with every technology missing on the way to it.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862794758>Shuttle Priority</h>: Shuttles keep flying during a Compute shortage, as long as there is enough Compute for the Shuttle Hubs.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862752086>Smart Depots</h>: Choose how much of each resource a depot keeps.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859920443>Smart Heaters</h>: Subsurface Heaters that only run when they are needed.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859261316>Smarter Drones</h>: Drones choose their tasks more sensibly.",
+	'short_description', "Choose what building maintenance costs, how fast buildings deteriorate and how much you get back when you salvage them.",
+	'tags', set( "TagGameplay" ),
+	'image', "Mod/MaintenanceSalvageTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "MaintenanceSalvageTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/MaintenanceSalvage.lua",
+	},
+	'default_options', {
+		MaintenanceCost = 100,
+		SalvageRefund = 50,
+		WearSpeed = 100,
+	},
+	'saved', 1798203351,
+	'code_hash', -2153539201636025936,
+	'data_size', 21974,
+	'pdx_id', 174086,
+	'pdx_version', "1",
+	'steam_id', "3862878619",
+})
