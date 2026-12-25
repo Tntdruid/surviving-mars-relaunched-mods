@@ -1,6 +1,6 @@
 -- Research Path (Surviving Mars: Relaunched)
 --
--- Shift+click a technology on the research screen to put it and everything missing on the way to it on the wishlist.
+-- Shift+click (or the keys chosen in the mod options) a technology on the research screen to put it and everything missing on the way to it on the wishlist.
 -- The base game only adds the technology itself, which then waits until a connected one has been researched.
 --
 -- A technology unlocks when one of its own RequireTech connections is researched (Tech:CheckUnlockPrerequisites), so
@@ -100,9 +100,26 @@ function ResearchPath.Add(player, tech_id)
 	return true
 end
 
+-- the choices of the ClickKeys option (items.lua) -> the game's name for the click (MouseShortcut: Ctrl-, Alt-, Shift-).
+-- Ctrl+click alone is taken by the base game (top of the wishlist).
+ResearchPath.DefaultKeys = "Shift + click"
+ResearchPath.Shortcuts = {
+	["Shift + click"] = "Shift-MouseL",
+	["Alt + click"] = "Alt-MouseL",
+	["Ctrl + Shift + click"] = "Ctrl-Shift-MouseL",
+	["Ctrl + Alt + click"] = "Ctrl-Alt-MouseL",
+	["Alt + Shift + click"] = "Alt-Shift-MouseL",
+}
+
+-- read at every use, so a change in the mod options works at once
+function ResearchPath.GetShortcut()
+	local keys = CurrentModOptions.ClickKeys
+	return ResearchPath.Shortcuts[keys] or ResearchPath.Shortcuts[ResearchPath.DefaultKeys]
+end
+
 local orig_OnShortcut = XTechNode.OnShortcut
 function XTechNode:OnShortcut(shortcut, source, ...)
-	if shortcut == "Shift-MouseL" then
+	if shortcut == ResearchPath.GetShortcut() then
 		local added = ResearchPath.Add(UIPlayer, self.context.id)
 		PlayFX(added and "EnqueueResearch" or "UIDisabledButtonPressed", "start")
 		return
@@ -121,5 +138,6 @@ function XTechNode:GetRolloverHint(...)
 	if missing == 0 or #path < 2 then
 		return hint
 	end
-	return hint .. "<newline>" .. Untranslated("Shift+<left_click> Add the path to the wishlist (" .. missing .. " new)")
+	local keys = ResearchPath.GetShortcut():gsub("MouseL", "<left_click>"):gsub("-", "+")
+	return hint .. "<newline>" .. Untranslated(keys .. " Add the path to the wishlist (" .. missing .. " new)")
 end

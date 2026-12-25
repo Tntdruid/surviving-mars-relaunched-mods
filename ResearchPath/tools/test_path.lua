@@ -45,6 +45,7 @@ end
 local function NewPlayer(...) UIPlayer = setmetatable({ TechWishlist = array_set(...), undo = {} }, P); return UIPlayer end
 local vanilla
 XTechNode = { OnShortcut = function(_, s) vanilla = s end, GetRolloverHint = function() return "hint" end }
+CurrentModOptions = {}
 dofile(arg[1])
 local function eq(got, want) got = got and table.concat(got, " "); assert(got == want, tostring(got) .. " ~= " .. tostring(want)) end
 
@@ -87,4 +88,27 @@ assert(XTechNode.GetRolloverHint{ context = Techs.A } == "hint" and XTechNode.Ge
 XTechNode.OnShortcut(node, "Shift-MouseL"); eq(UIPlayer.TechWishlist, "A B T"); assert(fx == "EnqueueResearch" and not vanilla)
 assert(XTechNode.GetRolloverHint(node) == "hint")
 XTechNode.OnShortcut(node, "MouseL"); assert(vanilla == "MouseL")
+
+-- the ClickKeys option: every choice in items.lua works, shows in the hint, and leaves Shift+click to other mods
+local items
+function PlaceObj(class, props)
+	local o = { class = class }
+	for i = 1, #props, 2 do o[props[i]] = props[i + 1] end
+	return o
+end
+for _, item in ipairs(dofile("items.lua")) do if item.name == "ClickKeys" then items = item end end
+assert(items.DefaultValue == ResearchPath.DefaultKeys and #items.ChoiceList == 5)
+for _, keys in ipairs(items.ChoiceList) do
+	CurrentModOptions.ClickKeys = keys
+	local shortcut = assert(ResearchPath.Shortcuts[keys], keys)
+	NewPlayer(); vanilla = nil
+	local shown = keys:gsub(" ", ""):gsub("click", "<left_click>")
+	assert(XTechNode.GetRolloverHint(node):find("<newline>" .. shown .. " Add", 1, true), keys)
+	if keys ~= "Shift + click" then
+		XTechNode.OnShortcut(node, "Shift-MouseL"); assert(vanilla == "Shift-MouseL" and #UIPlayer.TechWishlist == 0)
+	end
+	vanilla = nil
+	XTechNode.OnShortcut(node, shortcut); eq(UIPlayer.TechWishlist, "A B T"); assert(not vanilla)
+end
+CurrentModOptions.ClickKeys = "gone"; assert(ResearchPath.GetShortcut() == "Shift-MouseL", "unknown value: default")
 print("ok")
