@@ -1,3 +1,5 @@
+![Surviving Mars: Relaunched - mods by Tntdruid](art/banner.png)
+
 # Surviving Mars: Relaunched mods
 
 Mods for Surviving Mars: Relaunched by Tntdruid. Subscribe on Steam Workshop or Paradox Mods; this is the source code.
