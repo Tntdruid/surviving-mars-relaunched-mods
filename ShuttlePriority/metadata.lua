@@ -1,0 +1,23 @@
+return PlaceObj('ModDef', {
+	'title', "Shuttle Priority",
+	'description', "<style ModManagerHeading1>Shuttle Priority</style>\nShuttles keep flying during a Compute shortage, as long as there is enough Compute for the Shuttle Hubs.\n\nIn the base game all Shuttles are grounded as soon as the colony is short on Compute, even by 1. With this mod the Shuttle Hubs get their Compute first.\n\n<style ModManagerDetailsBold>Example:</style> your colony has 28 Compute but uses 29. Two Shuttle Hubs need 6 of it, so your Shuttles keep flying.\n\n<style ModManagerHeading2>The shortage still hurts</style>\n\n- Drones work at half speed.\n- Labs and factories that need Compute stop until you have enough.\n- If the capacity does not even cover the Shuttle Hubs, Shuttles are grounded as in the base game.\n- Shuttle Hubs still need power and fuel.\n\n<style ModManagerHeading2>Good to know</style>\n\n- There is nothing to set up.\n- Works with new games and savegames, and can be removed at any time.\n\n<style ModManagerHeading3>More mods by me</style>\n\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861842163>Accumulator Upgrades</h>: Research better batteries, and send power across Mars without cables.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861094964>Minimap</h>: Adds a small map of your colony to the screen.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859590239>Mod Options Button</h>: Adds a MOD OPTIONS button right after OPTIONS, so you no longer have to go through Options – Mod Options.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859532259>Move Building</h>: Move a building by placing it again elsewhere.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862253806>Research Path</h>: Shift+click a technology on the research screen to add it to the wishlist together with every technology missing on the way to it.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862752086>Smart Depots</h>: Choose how much of each resource a depot keeps.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859920443>Smart Heaters</h>: Subsurface Heaters that only run when they are needed.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859261316>Smarter Drones</h>: Drones choose their tasks more sensibly.",
+	'short_description', "Shuttles keep flying during a Compute shortage, as long as there is enough Compute for the Shuttle Hubs.",
+	'tags', set( "TagGameplay" ),
+	'image', "Mod/ShuttlePriorityTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "ShuttlePriorityTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/ShuttlePriority.lua",
+	},
+	'saved', 1798191652,
+	'code_hash', -5333407145161937738,
+	'data_size', 13222,
+	'pdx_id', 174065,
+	'pdx_version', "1",
+	'steam_id', "3862794758",
+})
