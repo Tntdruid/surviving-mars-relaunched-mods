@@ -1,0 +1,23 @@
+return PlaceObj('ModDef', {
+	'title', "Research Path",
+	'description', "Shift+click a technology on the research screen to add it to the wishlist together with every technology missing on the way to it.\n\nIn the base game only the technology you click is added, and it waits there until a connected one has been researched. This mod finds the shortest path from what you can already research and puts the missing steps on the wishlist in the right order. Technologies already on your wishlist are reused.\n\nIf the technology is on the wishlist already, the missing steps are placed right before it. Undo removes the whole path at once. The hint on a technology shows how many will be added.\n\nHidden technologies are never used. If the only way goes through an initiative you have not completed, there is no path yet and nothing is added.\n\nNormal clicks work as before. Mouse and keyboard only. Works with new games and savegames, and can be removed at any time.",
+	'short_description', "Shift+click a technology to put the whole path to it on the wishlist.",
+	'tags', set( "TagInterface", "TagResearch" ),
+	'image', "Mod/ResearchPathTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "ResearchPathTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/ResearchPath.lua",
+	},
+	'saved', 1798114952,
+	'code_hash', 5232357515380861388,
+	'data_size', 18002,
+	'pdx_id', 173887,
+	'pdx_version', "1",
+	'steam_id', "3862253806",
+})

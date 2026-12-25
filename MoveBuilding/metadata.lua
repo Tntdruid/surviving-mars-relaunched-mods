@@ -1,0 +1,26 @@
+return PlaceObj('ModDef', {
+	'title', "Move Building",
+	'description', "Adds a Move button to the infopanel of buildings, next to Copy.\n\nPress it and place the building where you want it, just like with Copy. By default the new construction site needs no resources, but drones still build it. Under Options - Mod Options, Move cost (%) can make a move cost a share of the normal construction cost. When it is complete, the old building is removed. Upgrades move along for free, on or off as they were; an upgrade still underway is started again at the new spot. Resources stored in it are left on the ground, and nothing is refunded.\n\nCancel the new construction site to keep the building where it is. Pressing Move again while a move is underway shows the new construction site.\n\nDomes, rockets, landing pads, elevators, tunnels, passages and rovers cannot be moved. The new spot cannot overlap the old building.\n\nWorks with new games and savegames.",
+	'short_description', "Move a building: place it again elsewhere for free, and the old one is removed when the new one is built.",
+	'tags', set( "TagGameplay" ),
+	'image', "Mod/MoveBuildingTnt/Images/Logo.png",
+	'last_changes', "Upgrades now move along with the building, on or off as they were. An upgrade still underway is started again at the new spot, and resources already delivered for it are left on the ground.",
+	'id', "MoveBuildingTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 7,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/MoveBuilding.lua",
+	},
+	'default_options', {
+		MoveCostPct = 0,
+	},
+	'saved', 1798135806,
+	'code_hash', -8568326515493230660,
+	'data_size', 28865,
+	'pdx_id', 173092,
+	'pdx_version', "6",
+	'steam_id', "3859532259",
+})

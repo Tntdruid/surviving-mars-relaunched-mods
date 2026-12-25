@@ -1,0 +1,88 @@
+return {
+	PlaceObj('ModItemCode', {
+		'name', "Minimap",
+		'CodeFileName', "Code/Minimap.lua",
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "Show",
+		'DisplayName', "Show minimap",
+		'Help', "Shows the minimap. Hold Ctrl and drag it with the left mouse button to move it; Ctrl + middle click puts it back.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "FitColony",
+		'DisplayName', "Zoom to colony",
+		'Help', "The minimap shows the colony's buildings with some ground around them and grows with the colony. Off: it shows the whole buildable area.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "AutoHide",
+		'DisplayName', "Hide under infopanels",
+		'Help', "Hides the minimap while a building's infopanel reaches down over it, and shows it again when the panel closes or gets shorter.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionNumber', {
+		'name', "Size",
+		'DisplayName', "Size",
+		'Help', "Width and height of the minimap (scaled with the game's UI scale).",
+		'DefaultValue', 240,
+		'MinValue', 140,
+		'MaxValue', 420,
+		'StepSize', 20,
+	}),
+	PlaceObj('ModItemOptionNumber', {
+		'name', "BottomOffset",
+		'DisplayName', "Distance from bottom",
+		'Help', "How far above the bottom edge of the screen the minimap sits, so it stays clear of the HUD buttons. 0: at the edge.",
+		'DefaultValue', 130,
+		'MaxValue', 400,
+		'StepSize', 10,
+	}),
+	PlaceObj('ModItemOptionNumber', {
+		'name', "RightOffset",
+		'DisplayName', "Distance from right",
+		'Help', 'How far from the right edge of the screen the minimap sits. 0 here and in "Distance from bottom" puts it in the corner.',
+		'DefaultValue', 20,
+		'MaxValue', 400,
+		'StepSize', 10,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "ShowTerrain",
+		'DisplayName', "Show terrain",
+		'Help', "Draws the ground's height, lit from the top left, behind everything else.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "ShowDrones",
+		'DisplayName', "Show drones",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "ShowDeposits",
+		'DisplayName', "Show deposits and anomalies",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "ShowSectors",
+		'DisplayName', "Show sectors",
+		'Help', "Draws the sector grid with the sector names. Unexplored sectors are darker, scanned ones a little darker.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "ShowGrids",
+		'DisplayName', "Show cables and pipes",
+		'Help', "Draws power cables (yellow) and pipes (blue) as thin lines. They are read every 10 seconds.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "ShowProblems",
+		'DisplayName', "Show buildings with problems",
+		'Help', "Buildings that are broken, or named in one of the game's warnings (not working, no drone service, storage full, input or power shortage ...), blink red.",
+		'DefaultValue', true,
+	}),
+	PlaceObj('ModItemOptionToggle', {
+		'name', "LogTiming",
+		'DisplayName', "Log drawing time",
+		'Help', "Writes how long the minimap takes to draw and scan to the game's log every 10 seconds. A slow draw is logged anyway, at most once a minute.",
+	}),
+}

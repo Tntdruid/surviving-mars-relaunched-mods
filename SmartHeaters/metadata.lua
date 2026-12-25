@@ -1,0 +1,27 @@
+return PlaceObj('ModDef', {
+	'title', "Smart Heaters",
+	'description', "Subsurface Heaters only run when they are needed, and use no power or water the rest of the time.\n\nA heater runs when a building in its range would freeze or get the cold penalty without heat: during Cold Waves (also those from story events), in the map's cold areas, and on asteroids. The mod looks at how cold the spot would be without any heaters, so terraformed temperature is taken into account, and heaters do not switch on and off because of their own heat.\n\nAn idle heater shows \"Idle, no heat needed\" in its infopanel and raises no notification. It starts again within an hour when a building that needs heat is built nearby, and at once when a Cold Wave begins. A heater you turn off yourself stays off.\n\nUnder Options - Mod Options - Smart Heaters you can turn the mod off, or let heaters ignore the cold penalty and only prevent freezing.\n\nWorks with new games and savegames, and can be removed at any time.",
+	'short_description', "Subsurface Heaters only run when a building in range needs heat, during Cold Waves or in cold areas.",
+	'tags', set( "TagGameplay" ),
+	'image', "Mod/SmartHeatersTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "SmartHeatersTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/SmartHeaters.lua",
+	},
+	'default_options', {
+		AvoidPenalty = true,
+		Enabled = true,
+	},
+	'saved', 1797793939,
+	'code_hash', -592007625848456861,
+	'data_size', 29165,
+	'pdx_id', 173190,
+	'pdx_version', "1",
+	'steam_id', "3859920443",
+})

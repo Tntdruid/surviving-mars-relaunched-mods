@@ -1,0 +1,23 @@
+return PlaceObj('ModDef', {
+	'title', "Smart Depots",
+	'description', "Choose how much of each resource a depot keeps, for example 20 Food here and 10 Metals there. Drones and Shuttles do the rest.\n\nIn the base game a depot on Auto always tries to keep 3 of everything. This mod adds - and + buttons to every resource on Auto in the depot's infopanel.\n\nClick changes the amount by 1 (10 in very large depots), Shift+click by five times as much, and Ctrl+click sets the same amount in all depots of that type. Hold the button to keep going.\n\nWith a controller, select the resource and press LB or RB. Hold LT for five times as much, or RT to set all depots of that type. Controller support is new and I could not test it myself, so please tell me if something is off.\n\nMechanized depots have no Auto, so there the amount works on Store and starts at 0. Store, Stockpile and Remove otherwise work as in the base game. The amounts are saved with your game and follow along when you copy a depot.\n\nNot for train stations, elevators and rockets.\n\nWorks with new games and savegames. Before you remove the mod, set the amounts back to 3 (0 in mechanized depots).",
+	'short_description', "Choose how much of each resource a depot keeps. Drones and Shuttles do the rest.",
+	'tags', set( "TagGameplay", "TagInterface" ),
+	'image', "Mod/SmartDepotsTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "SmartDepotsTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/SmartDepots.lua",
+	},
+	'saved', 1798183327,
+	'code_hash', -4444612281269920519,
+	'data_size', 21644,
+	'pdx_id', 174054,
+	'pdx_version', "1",
+	'steam_id', "3862752086",
+})

@@ -1,0 +1,23 @@
+return PlaceObj('ModDef', {
+	'title', "Mod Options Button",
+	'description', "Adds a MOD OPTIONS button right after OPTIONS, both in the in-game menu (Escape) and in the main menu's bottom bar.\n\nIt opens the game's own mod options directly, so you no longer have to go through Options - Mod Options. BACK takes you straight back to the menu.\n\nThe mod has no settings of its own and changes nothing in your games. It can be added or removed at any time.",
+	'short_description', "MOD OPTIONS button in the in-game and main menu: no more Options - Mod Options.",
+	'tags', set( "TagInterface" ),
+	'image', "Mod/ModOptionsButtonTnt/Images/Logo.png",
+	'last_changes', "Fixed: the MOD OPTIONS entry in the in-game menu was opened twice (an assert in the debug game Mod Editor uses).",
+	'id', "ModOptionsButtonTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/ModOptionsButton.lua",
+	},
+	'saved', 1798061085,
+	'code_hash', 281803785733505199,
+	'data_size', 16936,
+	'pdx_id', 173112,
+	'pdx_version', "2",
+	'steam_id', "3859590239",
+})

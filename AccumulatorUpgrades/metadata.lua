@@ -1,0 +1,47 @@
+return PlaceObj('ModDef', {
+	'title', "Accumulator Upgrades",
+	'description', "Research better batteries, and send power across Mars without cables. Adds four new research projects to the tech tree. Each one unlocks an upgrade that you build on the accumulators you choose, for a resource cost.\n\nAtomic Accumulator - Wireless Power Link: build an Atomic Accumulator with this upgrade at home and another one at your remote base, and they share their stored power without cables. Each one you build can send 50 per hour and receive 40 (20% is lost on the way), so build more to move more. The buildings at the remote base are connected to the accumulator there with cables, as usual. Nothing is sent between the surface, the underground and asteroids. Can be turned off. Costs 5 Electronics and 5 Rare Metals.\n\nPower Accumulator:\n- Dense Cell Packing: +20% capacity, +20% maintenance cost. Costs 3 Polymers.\n- Fast Charge Circuits: +25% charging speed, -5% conversion efficiency. Can be turned off. Costs 3 Electronics.\n- Superconducting Busbars: +25% max output. Costs 3 Rare Metals.\n\nThe Power Accumulator projects follow Self-Sustaining Accumulators, and Wireless Power Link follows Atomic Accumulator. Purple arrows in the tech tree point to them.\n\nThe upgrades are kept modest, so the Atomic Accumulator stays the best battery. Works with new games and can be added to existing savegames.",
+	'short_description', "Send power across Mars without cables, and research better batteries: capacity, charging speed and output.",
+	'tags', set( "TagGameplay" ),
+	'image', "Mod/AccumulatorUpgradesTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "AccumulatorUpgradesTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/AccumulatorUpgrades.lua",
+		"Code/WirelessLink.lua",
+	},
+	'has_data', true,
+	'saved', 1798052970,
+	'code_hash', 7816829450892485846,
+	'data_size', 43207,
+	'affected_resources', {
+		PlaceObj('ModResourcePreset', {
+			'Class', "Tech",
+			'Id', "AccumulatorUpgrades_DenseCells",
+			'ClassDisplayName', "Technology",
+		}),
+		PlaceObj('ModResourcePreset', {
+			'Class', "Tech",
+			'Id', "AccumulatorUpgrades_FastCharge",
+			'ClassDisplayName', "Technology",
+		}),
+		PlaceObj('ModResourcePreset', {
+			'Class', "Tech",
+			'Id', "AccumulatorUpgrades_Busbars",
+			'ClassDisplayName', "Technology",
+		}),
+		PlaceObj('ModResourcePreset', {
+			'Class', "Tech",
+			'Id', "AccumulatorUpgrades_WirelessLink",
+			'ClassDisplayName', "Technology",
+		}),
+	},
+	'pdx_id', 173749,
+	'pdx_version', "1",
+	'steam_id', "3861842163",
+})
