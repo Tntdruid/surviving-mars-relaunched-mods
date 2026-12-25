@@ -12,6 +12,7 @@ Mods for Surviving Mars: Relaunched by Tntdruid. Subscribe on Steam Workshop or 
 | [Mod Options Button](ModOptionsButton) | MOD OPTIONS button in the in-game and main menu: no more Options - Mod Options. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3859590239) · [Paradox](https://mods.paradoxplaza.com/mods/173112/Any) |
 | [Move Building](MoveBuilding) | Move a building: place it again elsewhere for free, and the old one is removed when the new one is built. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3859532259) · [Paradox](https://mods.paradoxplaza.com/mods/173092/Any) |
 | [Research Path](ResearchPath) | Shift+click a technology to put the whole path to it on the wishlist. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862253806) · [Paradox](https://mods.paradoxplaza.com/mods/173887/Any) |
+| [Shuttle Priority](ShuttlePriority) | Shuttles keep flying during a Compute shortage, as long as there is enough Compute for the Shuttle Hubs. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862794758) · [Paradox](https://mods.paradoxplaza.com/mods/174065/Any) |
 | [Smart Depots](SmartDepots) | Choose how much of each resource a depot keeps. Drones and Shuttles do the rest. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862752086) · [Paradox](https://mods.paradoxplaza.com/mods/174054/Any) |
 | [Smart Heaters](SmartHeaters) | Subsurface Heaters only run when a building in range needs heat, during Cold Waves or in cold areas. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3859920443) · [Paradox](https://mods.paradoxplaza.com/mods/173190/Any) |
 | [Smarter Drones](SmarterDrones) | Smarter drone task choice: nearer pickups, urgent repairs first, hub balancing, early recharge, preventive maintenance, fewer far depot trips, drones waiting at hub extenders and a logistics panel. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3859261316) · [Paradox](https://mods.paradoxplaza.com/mods/173014/Any) |
@@ -27,9 +28,13 @@ Each subfolder with a `metadata.lua` is a mod (MoveBuilding, SmarterDrones, ModO
 .\tools\smr-mod.ps1 status
 .\tools\smr-mod.ps1 install MoveBuilding
 .\tools\smr-mod.ps1 sync MoveBuilding
+.\tools\smr-mod.ps1 describe MoveBuilding
 ```
 
 - **status**: for every mod, shows the project version, installed copies, the Paradox copy and the top of the changelog.
+- **describe**: writes `description` in `metadata.lua` from `tools\steam_description.bbcode`, in the format the game turns
+  into BBCode for Steam and HTML for Paradox Mods at an upload. `install` does this too, so edit only the bbcode file.
+  Test: `.\tools\test_description.ps1` (needs `lua` and the game).
 - **install**: copies the mod to its one installed copy (the game may have named that folder after the title at an
   upload), else to `%AppData%\Surviving Mars Relaunched\Mods\<folder>` (without `tools`, `CHANGELOG.md`
   and `README.md`) and checks the code's md5. It warns about a Paradox copy, extra copies with the same id, a broken
@@ -41,7 +46,7 @@ Each subfolder with a `metadata.lua` is a mod (MoveBuilding, SmarterDrones, ModO
   `## Next (unreleased)` in `CHANGELOG.md` to the uploaded version and today's date (creates the changelog if missing).
 
 - **links**: updates the "More mods by me" section in every mod's `tools/steam_description.bbcode` with links to the other mods
-  on Steam (those with a `steam_id`), described by the first sentence of their own text. `sync` runs it too. Paste changed texts on Steam.
+  on Steam (those with a `steam_id`), described by the first sentence of their own text. `sync` runs it too. The next `install` and upload sends the changed texts.
 
 Versions are written as the game shows them in Mod Manager (`v1.00-003`). Mod Editor saves the mod right after an
 upload (version + 1), so the uploaded package is one below the `version` in `metadata.lua`; sync names the entry after the package.
@@ -51,7 +56,7 @@ upload (version + 1), so the uploaded package is one below the `version` in `met
 ### A change, start to finish
 
 1. Change the code, write it under `## Next (unreleased)` at the top of `CHANGELOG.md` and in `last_changes`.
-   Keep the Steam text in `tools/steam_description.bbcode` up to date too (every mod has one; paste it on Steam by hand).
+   Keep the Steam text in `tools/steam_description.bbcode` up to date too (every mod has one; the upload sends it).
 2. `install`, then restart the game (Lua is loaded at start, not when a savegame is loaded) and test.
 3. Disable or delete the Paradox copy in Mod Manager, upload the local mod from Mod Editor.
 4. `sync`.

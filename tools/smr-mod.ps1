@@ -4,12 +4,14 @@
 #   .\tools\smr-mod.ps1 install MoveBuilding   copy the mod to %AppData%\Surviving Mars Relaunched\Mods\<folder>
 #   .\tools\smr-mod.ps1 sync MoveBuilding      after an upload: copy metadata.lua/items.lua/Data back and date the changelog
 #   .\tools\smr-mod.ps1 links                  update the "More mods by me" links in every tools\steam_description.bbcode
+#   .\tools\smr-mod.ps1 describe MoveBuilding  write 'description' in metadata.lua from tools\steam_description.bbcode
+#                                              (install does this too, so an upload sends the formatted text)
 #
 # -DryRun shows what would happen without changing anything. -Force installs even if the installed copy is newer.
 # A mod is a subfolder with metadata.lua. Run it from the Terminal panel: the Claude app can't write to %AppData% itself.
 # The script is ASCII on purpose: Windows PowerShell 5.1 reads scripts without BOM as ANSI.
 param(
-	[Parameter(Position = 0)][ValidateSet("status", "install", "sync", "links")][string]$Command = "status",
+	[Parameter(Position = 0)][ValidateSet("status", "install", "sync", "links", "describe")][string]$Command = "status",
 	[Parameter(Position = 1)][string[]]$Mod,
 	[switch]$DryRun,
 	[switch]$Force
@@ -139,6 +141,66 @@ function Get-DefaultOptionsProblems($dir) {
 	return $problems
 }
 
+# An upload from Mod Editor sends metadata.lua's 'description' to Steam and Paradox. It is written in the game's XText
+# format, which the game turns into BBCode/HTML (CommonLua\Modding\ModDescription.lua). So the Steam text is the source.
+# Test: .\tools\test_description.ps1
+function ConvertTo-XText($bbcode) {
+	$t = $bbcode -replace "`r`n", "`n"
+	if ($t -match '</?[^\s=>][^>]*>') { throw "'$($Matches[0])' would be read as a tag by the game" }
+	$t = $t -replace '\s*\[(/?o?list)\]\s*', "`n[`$1]`n" -replace '\s*\[\*\]\s*', "`n[*]"
+	$t = $t -replace '\[/?hr\]', "`n`n" # no such thing in XText
+	$out = New-Object System.Collections.Generic.List[string]
+	$lists = New-Object System.Collections.Stack
+	foreach ($line in $t -split "`n") {
+		if ($line -match '^\[(o?list)\]$') {
+			if ($lists.Count -eq 0) { $out.Add("") }
+			$lists.Push(@{ Numbered = $Matches[1] -eq "olist"; Count = 0 })
+		} elseif ($line -match '^\[/o?list\]$') {
+			if ($lists.Count -eq 0) { throw "a list is closed but never opened" }
+			$null = $lists.Pop()
+			if ($lists.Count -eq 0) { $out.Add("") }
+		} elseif ($lists.Count -eq 0) {
+			$out.Add($line.Trim())
+		} elseif ($line.StartsWith("[*]")) {
+			$list = $lists.Peek()
+			$list.Count++
+			$marker = if ($list.Numbered) { "$($list.Count). " } else { "- " }
+			$out.Add("  " * ($lists.Count - 1) + $marker + $line.Substring(3).Trim())
+		} elseif ($line.Trim()) {
+			$out[$out.Count - 1] += " " + $line.Trim() # an item over several lines
+		}
+	}
+	if ($lists.Count -gt 0) { throw "a list is never closed" }
+	$t = $out -join "`n"
+	$t = $t -replace '\[h([1-4])\]', '<style ModManagerHeading$1>' -replace '\[b\]', '<style ModManagerDetailsBold>'
+	$t = $t -replace '\[i\]', '<style ModManagerDetailsItalic>' -replace '\[/(h[1-4]|b|i)\]', '</style>'
+	$t = $t -replace '\[url=([^\]\s]+)\]', '<h OpenUrl $1>' -replace '\[/url\]', '</h>'
+	if ($t -match '\[/?(\*|[a-z][a-z0-9]*)(=[^\]]*)?\]') { throw "$($Matches[0]) has no counterpart in the game's format" }
+	return ($t -replace "`n{3,}", "`n`n").Trim()
+}
+
+# returns whether metadata.lua's description differs from the Steam text; -Write also changes it
+function Update-Description($name, [switch]$Write) {
+	$dir = Join-Path $Root $name
+	$source = Join-Path $dir "tools\steam_description.bbcode"
+	if (-not (Test-Path -LiteralPath $source)) { Write-Warn "no tools\steam_description.bbcode: description left as it is"; return $false }
+	try { $xtext = ConvertTo-XText (Read-Text $source) } catch { throw "$name\tools\steam_description.bbcode: $_" }
+	if ($xtext.Length -gt 8000) { throw "$name\tools\steam_description.bbcode: $($xtext.Length) characters in the game's format, the limit is 8000" }
+	$file = Join-Path $dir "metadata.lua"
+	$text = Read-Text $file
+	$old = [regex]::Match($text, "(?<='description',\s*"")(?:[^""\\]|\\.)*(?="")")
+	if (-not $old.Success) { throw "$name\metadata.lua has no 'description' in double quotes" }
+	$new = $xtext.Replace('\', '\\').Replace('"', '\"').Replace("`n", '\n')
+	if ($new -ceq $old.Value) { return $false }
+	if ($Write) { Write-Text $file $text.Remove($old.Index, $old.Length).Insert($old.Index, $new) }
+	return $true
+}
+
+function Invoke-Describe($name) {
+	if (-not (Update-Description $name -Write:(-not $DryRun))) { Write-Host "  ${name}: description is up to date" }
+	else { Write-Ok "${name}: description written from the Steam text$(if ($DryRun) { ' (dry run: not written)' })" }
+}
+
 function Resolve-Mods {
 	if ($Mod) { return $Mod }
 	if ($Command -eq "status") { return Get-ProjectMods }
@@ -176,6 +238,7 @@ function Show-Status($name) {
 		if ($top.Heading -eq $NextHeading -and -not (Test-ChangesMatch $meta $top)) { Write-Warn "last_changes does not match the Next entry" }
 	}
 	foreach ($p in Get-DefaultOptionsProblems $meta.Dir) { Write-Warn $p }
+	if (Update-Description $name) { Write-Host "  description differs from the Steam text: install updates it, the next upload sends it" }
 }
 
 function Invoke-Install($name) {
@@ -205,6 +268,7 @@ function Invoke-Install($name) {
 		Write-Host "    last_changes: $($meta.LastChanges)"
 	}
 	foreach ($p in Get-DefaultOptionsProblems $src) { Write-Warn $p }
+	Invoke-Describe $name
 
 	if ($DryRun) { Write-Host "  (dry run: nothing copied)"; return }
 	$null = robocopy $src $dst /E /XD $Excluded /XF $Excluded /NJH /NJS /NP /NFL /NDL
@@ -300,7 +364,7 @@ function Invoke-Links {
 			else { $t.Text.TrimEnd() + "`n`n$section`n" }
 		if ($new -ceq $t.Text) { Write-Host "  $($t.Name): links are up to date"; continue }
 		if (-not $DryRun) { Write-Text $t.File $new }
-		Write-Ok "$($t.Name): $($links.Count) links$(if ($DryRun) { ' (dry run: not written)' }); paste the text on Steam again"
+		Write-Ok "$($t.Name): $($links.Count) links$(if ($DryRun) { ' (dry run: not written)' }); the next install + upload sends it (or paste it on Steam)"
 	}
 }
 
@@ -310,6 +374,7 @@ foreach ($name in Resolve-Mods) {
 		"status" { Show-Status $name }
 		"install" { Invoke-Install $name }
 		"sync" { Invoke-Sync $name }
+		"describe" { Invoke-Describe $name }
 	}
 }
 # a first upload gives the mod its steam_id: link to it from the other mods' Steam texts
