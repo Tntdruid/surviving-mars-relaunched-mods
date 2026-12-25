@@ -17,6 +17,7 @@ Mods for Surviving Mars: Relaunched by Tntdruid. Subscribe on Steam Workshop or 
 | [Smart Depots](SmartDepots) | Choose how much of each resource a depot keeps. Drones and Shuttles do the rest. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862752086) · [Paradox](https://mods.paradoxplaza.com/mods/174054/Any) |
 | [Smart Heaters](SmartHeaters) | Subsurface Heaters only run when a building in range needs heat, during Cold Waves or in cold areas. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3859920443) · [Paradox](https://mods.paradoxplaza.com/mods/173190/Any) |
 | [Smarter Drones](SmarterDrones) | Smarter drone task choice: nearer pickups, urgent repairs first, hub balancing, early recharge, preventive maintenance, fewer far depot trips, drones waiting at hub extenders and a logistics panel. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3859261316) · [Paradox](https://mods.paradoxplaza.com/mods/173014/Any) |
+| [Underground Lights](UndergroundLights) | RC Constructors build Light Tripods in the dark parts of the underground by themselves. | Not released yet |
 
 Found a bug or have an idea? Open an issue and name the mod in the title. Each mod folder has its own `CHANGELOG.md`.
 
