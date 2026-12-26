@@ -1,0 +1,26 @@
+return PlaceObj('ModDef', {
+	'title', "Smart Factories",
+	'description', "<style ModManagerHeading1>Smart Factories</style>\nFactories pause when there is enough in stock, and start again when it is used.\n\nWant to always have about 100 Polymers? Set the limit to 100 in the Polymer Factory's infopanel. The factory stops when the colony has 100, and saves its power, water and Fuel until you need more.\n\n<style ModManagerHeading2>How it works</style>\n\n- Select a factory and find <style ModManagerDetailsBold>Stock limit</style> under Production. It is off until you turn it on.\n- <style ModManagerDetailsBold>Click the number:</style> turns the limit on or off. It starts at 100.\n- <style ModManagerDetailsBold>- and +:</style> change it by 5, or by 50 with Shift. Hold the button to keep going.\n- Production starts again when 5% of the limit has been used, so 100 starts again at 95.\n- The limit is shared: all buildings on the same map that make the resource follow it.\n\n<style ModManagerHeading2>Which buildings</style>\n\n- Factories and refineries: Polymers, Electronics, Machine Parts, Fuel and so on.\n- Extractors: Metals, Rare Metals, Concrete and Exotic Minerals.\n- A building that makes several resources pauses when all of them have reached their limit.\n- Not farms, ranches and kitchens.\n\n<style ModManagerHeading2>Good to know</style>\n\n- A paused building shows \"Paused, enough in stock\" and raises no notification. Its workers keep their jobs.\n- The stock is the same number as in the game's resource bar. The surface, the underground and each asteroid have their own.\n- Stock is checked once an hour, so it can end up slightly above the limit.\n- A building you turn off yourself stays off.\n- Works with new games and savegames; the limits are saved with your game.\n- Before you remove the mod, turn off <style ModManagerDetailsBold>Stock limits</style> under Options – Mod Options – Smart Factories, let the game run for a moment and save.",
+	'short_description', "Factories pause when there is enough in stock, and start again when it is used.",
+	'tags', set( "TagGameplay", "TagInterface" ),
+	'image', "Mod/SmartFactoriesTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "SmartFactoriesTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/SmartFactories.lua",
+	},
+	'default_options', {
+		Enabled = true,
+	},
+	'saved', 1798304388,
+	'code_hash', 2437368937221057943,
+	'data_size', 21583,
+	'pdx_id', 174371,
+	'pdx_version', "1",
+	'steam_id', "3863749198",
+})
