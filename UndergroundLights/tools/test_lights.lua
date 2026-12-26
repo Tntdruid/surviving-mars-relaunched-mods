@@ -210,6 +210,34 @@ test("automated mode: keeps its polymers between lights only", function()
 	r.underground_lights_on = false; assert(unloads()); r.underground_lights_on = true
 	r.command = "Idle"; for q = 0, W do unbuildable[q] = true end; Step(); assert(unloads(), "nothing left to light up")
 end)
+local function Elevator(q, r)
+	local e = setmetatable({ class = "Elevator", pos = point(HexToWorld(q, r)) }, Obj)
+	map.objs[#map.objs + 1] = e; map.City.labels.Elevator = map.City.labels.Elevator or {}; table.insert(map.City.labels.Elevator, e)
+	for q = 10, W, 20 do for r = 10, H, 20 do Light(q, r) end end
+	return e
+end
+test("done: drives back to the Elevator once, and out again when there is something to light up", function()
+	Setup(); local e = Elevator(20, 30); local r = Rover(150, 30); Step()
+	assert(r.command == "Goto" and r.arg:Dist2D(e.pos) <= 15000 and r.arg:Dist2D(e.pos) > 1000)
+	r.pos, r.command, r.arg = point(HexToWorld(150, 30)), "Idle", nil; Step(40000); assert(r.command == "Idle", "the player moved it: stays")
+	for _, l in ipairs(map.RevealDarknessObjects) do if l.pos.x > 120000 then l.deleted = true end end
+	OnMsg.RubbleCleared(); Step(); assert(Job(r) and r.command == "Construct")
+	for q = 130, W, 20 do for y = 10, H, 20 do Light(q, y) end end
+	Build(Job(r).site); r.command = "Idle"; Step(); assert(r.command == "Goto", "again after new work")
+end)
+test("done with the last polymer: drives back; still dark: waits there", function()
+	Setup(); Elevator(20, 30); local r = Rover(150, 30); polymers = 0; Step(); assert(r.command == "Goto")
+	Setup(); Elevator(20, 30); r = Rover(150, 30); polymers = 0
+	for _, l in ipairs(map.RevealDarknessObjects) do if l.pos.x > 120000 then l.deleted = true end end
+	Step(); Step(); assert(r.command == "Idle" and not Job(r))
+end)
+test("done: stays when turned off, busy, already there, cut off or without an Elevator", function()
+	Setup(); CurrentModOptions = { ReturnHome = false }; Elevator(20, 30); local r = Rover(150, 30); Step(); assert(r.command == "Idle")
+	Setup(); Elevator(20, 30); r = Rover(150, 30, { auto = true, command = "Load" }); Step(); assert(r.command == "Load")
+	Setup(); Elevator(20, 30); r = Rover(25, 30); Step(); assert(r.command == "Idle")
+	Setup(); Elevator(20, 30); walls[100] = true; r = Rover(150, 30); Step(); assert(r.command == "Idle")
+	Setup(); Elevator(20, 30).deleted = true; r = Rover(150, 30); Step(); assert(r.command == "Idle")
+end)
 test("other maps are left alone", function()
 	Setup(); local r = Rover(5, 5); UndergroundMap = {}; Step(); assert(not Job(r)); UndergroundMap = false; Step()
 end)

@@ -21,6 +21,7 @@ local lit_pct = 90						-- of the range of a light counts as lit, so that the li
 local min_new = 2						-- squares a new light has to light up
 local max_places = 12					-- dark places looked at in one search
 local search_hexes = 6					-- how far from the middle of the square the light may stand
+local home_hexes = 15						-- how far from the Elevator the rover may park
 local rubble_hexes = 4					-- kept free around rubble
 local free_space = 2 * const.GridSpacing	-- to deposits, anomalies and rovers
 local search_pause = const.HourDuration	-- after a search that found nothing
@@ -51,11 +52,13 @@ end)
 local cell_points = false	-- [key] = a passable point in the square, for the squares that have one; not saved
 local cell_points_map = false
 local next_search = setmetatable({}, { __mode = "k" })
+local next_done_check = setmetatable({}, { __mode = "k" })
 local results = setmetatable({}, { __mode = "k" })
 
 local function ForgetMap()
 	cell_points = false
 	next_search = setmetatable({}, { __mode = "k" })
+	next_done_check = setmetatable({}, { __mode = "k" })
 end
 
 local function CellKey(cx, cy)
@@ -156,9 +159,9 @@ local function CanStandAt(map, q, r)
 end
 
 -- the hex closest to pt where a light can stand and the rover can get to
-local function FindHex(map, rover, pt)
+local function FindHex(map, rover, pt, max_hexes)
 	local cq, cr = WorldToHex(pt)
-	for dist = 0, search_hexes do
+	for dist = 0, max_hexes or search_hexes do
 		for dq = -dist, dist do
 			for dr = -dist, dist do
 				if Max(abs(dq), abs(dr), abs(dq + dr)) == dist and CanStandAt(map, cq + dq, cr + dr) then
@@ -423,19 +426,64 @@ function UL.UpdateWarnings(map)
 	end
 end
 
+-- Nothing is left to light up: drive back to the nearest Elevator and park next to it. Once per round of work
+-- (underground_lights_parked, saved with the rover), so that the player can move the rover elsewhere afterwards.
+function UL.GoHome(map, rover)
+	if rover.underground_lights_parked or Option("ReturnHome", true) == false or not IsFree(rover) then
+		return false
+	end
+	rover.underground_lights_parked = true
+	local elevators = {}
+	for _, elevator in ipairs(map.City.labels.Elevator) do
+		if IsValid(elevator) and elevator:IsValidPos() then
+			elevators[#elevators + 1] = { pos = elevator:GetPos(), dist = rover:GetDist2D(elevator:GetPos()), order = #elevators }
+		end
+	end
+	table.sort(elevators, function(a, b)
+		if a.dist ~= b.dist then
+			return a.dist < b.dist
+		end
+		return a.order < b.order
+	end)
+	if elevators[1] and elevators[1].dist <= home_hexes * const.GridSpacing then
+		return false -- already there
+	end
+	for _, elevator in ipairs(elevators) do
+		local pos = FindHex(map, rover, elevator.pos, home_hexes)
+		if pos then
+			rover:SetCommand("Goto", pos)
+			return true
+		end
+	end
+	return false
+end
+
+local function Finish(map, rover)
+	next_search[rover] = GameTime() + search_pause
+	SetResult(rover, UL.GoHome(map, rover) and "everything it can get to has light, drives back to the Elevator"
+		or "found no dark place it can get to")
+end
+
 local function StartJob(map, rover)
 	if GameTime() < (next_search[rover] or 0) then
 		return
 	end
 	local missing = UL.MissingPolymers(map, rover)
 	if missing then
+		-- the last Polymer may have gone into the last light: then it is done, and does not wait for more
+		if not rover.underground_lights_parked and GameTime() >= (next_done_check[rover] or 0) then
+			next_done_check[rover] = GameTime() + search_pause
+			if not UL.FindSpot(map, rover) then
+				Finish(map, rover)
+				return
+			end
+		end
 		SetResult(rover, missing)
 		return
 	end
 	local pos = UL.FindSpot(map, rover)
 	if not pos then
-		next_search[rover] = GameTime() + search_pause
-		SetResult(rover, "found no dark place it can get to")
+		Finish(map, rover)
 		return
 	end
 	-- quiet from the start: the new site is not set up yet, so its warning cannot be updated in this check
@@ -444,6 +492,7 @@ local function StartJob(map, rover)
 		SkipArea(map, rover, pos, "failed")
 		return
 	end
+	rover.underground_lights_parked = nil
 	rover.underground_lights_job = { site = site, pos = pos, since = GameTime(), tries = 0 }
 	SetResult(rover, "building a light")
 	Refresh(rover)
