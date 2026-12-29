@@ -38,7 +38,8 @@ function Read-Meta($dir) {
 	$version = M "'version',\s*(\d+)"
 	$major = M "'version_major',\s*(\d+)"
 	$minor = M "'version_minor',\s*(\d+)"
-	$changes = M "'last_changes',\s*""((?:[^""\\]|\\.)*)"""
+	# Mod Editor writes a text with " in it in single quotes
+	$changes = M "'last_changes',\s*(?:""((?:[^""\\]|\\.)*)""|'(?<1>(?:[^'\\]|\\.)*)')"
 	[pscustomobject]@{
 		Dir         = $dir
 		Id          = M "'id',\s*""([^""]*)"""
@@ -48,7 +49,7 @@ function Read-Meta($dir) {
 		Minor       = if ($minor) { [int]$minor } else { 0 }
 		PdxId       = M "'pdx_id',\s*(\d+)"
 		PdxVersion  = M "'pdx_version',\s*""([^""]*)"""
-		LastChanges = if ($changes) { $changes -replace '\\n', ' ' -replace '\\"', '"' } else { "" }
+		LastChanges = if ($changes) { $changes -replace '\\n', ' ' -replace '\\(["''])', '$1' } else { "" }
 	}
 }
 
@@ -188,11 +189,14 @@ function Update-Description($name, [switch]$Write) {
 	if ($xtext.Length -gt 8000) { throw "$name\tools\steam_description.bbcode: $($xtext.Length) characters in the game's format, the limit is 8000" }
 	$file = Join-Path $dir "metadata.lua"
 	$text = Read-Text $file
-	$old = [regex]::Match($text, "(?<='description',\s*"")(?:[^""\\]|\\.)*(?="")")
-	if (-not $old.Success) { throw "$name\metadata.lua has no 'description' in double quotes" }
+	# Mod Editor writes a text with " in it in single quotes
+	$old = [regex]::Match($text, "(?<='description',\s*)(?:""((?:[^""\\]|\\.)*)""|'(?<1>(?:[^'\\]|\\.)*)')")
+	if (-not $old.Success) { throw "$name\metadata.lua has no 'description'" }
+	$oldText = $old.Groups[1].Value
+	if ($old.Value[0] -eq "'") { $oldText = $oldText.Replace("\'", "'").Replace('"', '\"') }
 	$new = $xtext.Replace('\', '\\').Replace('"', '\"').Replace("`n", '\n')
-	if ($new -ceq $old.Value) { return $false }
-	if ($Write) { Write-Text $file $text.Remove($old.Index, $old.Length).Insert($old.Index, $new) }
+	if ($new -ceq $oldText) { return $false }
+	if ($Write) { Write-Text $file $text.Remove($old.Index, $old.Length).Insert($old.Index, """$new""") }
 	return $true
 }
 
