@@ -7,6 +7,7 @@ Mods for Surviving Mars: Relaunched by Tntdruid. Subscribe on Steam Workshop or 
 | Mod | What it does | Get it |
 |---|---|---|
 | [Accumulator Upgrades](AccumulatorUpgrades) | Send power across Mars without cables, and research better batteries: capacity, charging speed and output. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861842163) · [Paradox](https://mods.paradoxplaza.com/mods/173749/Any) |
+| [Build Menu Search](BuildMenuSearch) | Type a name in the build menu to find a building in any category or submenu. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865948169) · [Paradox](https://mods.paradoxplaza.com/mods/175217/Any) |
 | [Call Commander](CallCommander) | Automated RC Explorers explore the underground, and an RC Commander clears the rubble that stops them. | Not released yet |
 | [Maintenance and Salvage](MaintenanceSalvage) | Choose what building maintenance costs, how fast buildings deteriorate and how much you get back when you salvage them. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862878619) · [Paradox](https://mods.paradoxplaza.com/mods/174086/Any) |
 | [Minimap](Minimap) | A small map of the colony with terrain, zoom and names. Click it to move the camera or select a building. | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861094964) · [Paradox](https://mods.paradoxplaza.com/mods/173463/Any) |

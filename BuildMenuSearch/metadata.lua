@@ -1,0 +1,23 @@
+return PlaceObj('ModDef', {
+	'title', "Build Menu Search",
+	'description', "<style ModManagerHeading1>Build Menu Search</style>\nType a name in the build menu to find a building in any category or submenu.\n\nThe search field is at the bottom of the build menu, to the right of the category name. While you type, the row of buildings shows every match, so you no longer have to remember which submenu a building is in.\n\n<style ModManagerHeading2>How to use it</style>\n\n- Open the build menu and click the search field.\n- Type a part of the name. Several words work too: \"large depot\" finds the names that have both.\n- Click a building to place it as usual, or press <style ModManagerDetailsBold>Enter</style> for the first one you can build.\n- Press <style ModManagerDetailsBold>Esc</style>, right-click the menu or choose a category to end the search.\n\n<style ModManagerHeading2>Good to know</style>\n\n- There is nothing to set up.\n- Searches the names you see in the game, in your language.\n- Includes buildings from DLCs and other mods.\n- Buildings you cannot build yet are shown locked, as in the normal menu.\n- The search stays after you have placed a building, so you can go on with the next one.\n- The camera does not move while you type.\n- For mouse and keyboard. With a controller the menu is as in the base game.\n- Works with new games and savegames, and can be removed at any time.\n\n<style ModManagerHeading3>More mods by me</style>\n\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861842163>Accumulator Upgrades</h>: Research better batteries, and send power across Mars without cables.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862878619>Maintenance and Salvage</h>: Choose what building maintenance costs, how fast buildings deteriorate and how much you get back when you salvage them.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861094964>Minimap</h>: Adds a small map of your colony to the screen.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859590239>Mod Options Button</h>: Adds a MOD OPTIONS button right after OPTIONS, so you no longer have to go through Options – Mod Options.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859532259>Move Building</h>: Move a building by placing it again elsewhere.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862253806>Research Path</h>: Shift+click a technology on the research screen to add it to the wishlist together with every technology missing on the way to it.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862794758>Shuttle Priority</h>: Shuttles keep flying during a Compute shortage, as long as there is enough Compute for the Shuttle Hubs.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862752086>Smart Depots</h>: Choose how much of each resource a depot keeps.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3863749198>Smart Factories</h>: Factories pause when there is enough in stock, and start again when it is used.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859920443>Smart Heaters</h>: Subsurface Heaters that only run when they are needed.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859261316>Smarter Drones</h>: Drones choose their tasks more sensibly.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3863151057>Underground Lights</h>: RC Constructors light up the underground for you.",
+	'short_description', "Type a name in the build menu to find a building in any category or submenu.",
+	'tags', set( "TagInterface" ),
+	'image', "Mod/BuildMenuSearchTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "BuildMenuSearchTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/BuildMenuSearch.lua",
+	},
+	'saved', 1798567788,
+	'code_hash', -808967988347488351,
+	'data_size', 28247,
+	'pdx_id', 175217,
+	'pdx_version', "1",
+	'steam_id', "3865948169",
+})
