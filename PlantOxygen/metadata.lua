@@ -1,0 +1,26 @@
+return PlaceObj('ModDef', {
+	'title', "Plant Oxygen",
+	'description', '<style ModManagerHeading1>Plant Oxygen</style>\nCrops in domes produce Oxygen, and what the dome does not use goes into the Oxygen grid.\n\nIn the base game crops only lower the Oxygen consumption of their own dome, and never below zero. With enough farms the rest is simply lost. With this mod a dome full of farms supplies your other domes and fills your Oxygen Tanks.\n\n<style ModManagerHeading2>How it works</style>\n\n- Every crop gives the amount of Oxygen the game shows for it, usually 0.1 in Hydroponic Farms and 0.3 in other farms. Kelp gives 0.5, and Algae and Beets give 1.\n- The dome uses it first. The rest goes into the grid the dome is connected to with pipes or passages.\n- A farm that is not working gives no Oxygen, as in the base game.\n- The Consumption section of a farm shows the Oxygen from its crop. For a dome it shows the Oxygen from all its crops, and how much of it goes to the grid.\n\n<style ModManagerHeading2>Options</style>\n<style ModManagerDetailsBold>Oxygen from crops</style> in Options – Mod Options: 100% to 500%, also in the middle of a game. At 100% a dome needs several farms before anything is left over: a Basic Dome uses 1 Oxygen, as much as 10 Hydroponic Farms with Rice give. Raise it to get more out of fewer farms.\n\n<style ModManagerHeading2>Good to know</style>\n\n- The amounts are updated every hour.\n- Farms outside domes, Fungal Farms and insect farms give no Oxygen, as in the base game.\n- The crop list still says "Reduces Oxygen consumption"; the amount next to it is what the crop gives.\n- Works with new games and savegames, and can be removed at any time. The Oxygen from crops is then gone, so check that you have enough.\n\n<style ModManagerHeading3>More mods by me</style>\n\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861842163>Accumulator Upgrades</h>: Research better batteries, and send power across Mars without cables.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3865948169>Build Menu Search</h>: Type a name in the build menu to find a building in any category or submenu.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862878619>Maintenance and Salvage</h>: Choose what building maintenance costs, how fast buildings deteriorate and how much you get back when you salvage them.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3861094964>Minimap</h>: Adds a small map of your colony to the screen.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859590239>Mod Options Button</h>: Adds a MOD OPTIONS button right after OPTIONS, so you no longer have to go through Options – Mod Options.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859532259>Move Building</h>: Move a building by placing it again elsewhere.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862253806>Research Path</h>: Shift+click a technology on the research screen to add it to the wishlist together with every technology missing on the way to it.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862794758>Shuttle Priority</h>: Shuttles keep flying during a Compute shortage, as long as there is enough Compute for the Shuttle Hubs.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3862752086>Smart Depots</h>: Choose how much of each resource a depot keeps.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3863749198>Smart Factories</h>: Factories pause when there is enough in stock, and start again when it is used.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859920443>Smart Heaters</h>: Subsurface Heaters that only run when they are needed.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3859261316>Smarter Drones</h>: Drones choose their tasks more sensibly.\n- <h OpenUrl https://steamcommunity.com/sharedfiles/filedetails/?id=3863151057>Underground Lights</h>: RC Constructors light up the underground for you.',
+	'short_description', "Crops in domes produce Oxygen: what the dome does not use goes into the Oxygen grid.",
+	'tags', set( "TagGameplay" ),
+	'image', "Mod/PlantOxygenTnt/Images/Logo.png",
+	'last_changes', "First version.",
+	'id', "PlantOxygenTnt",
+	'author', "Tntdruid",
+	'version_major', 1,
+	'version', 3,
+	'lua_revision', 350453,
+	'saved_with_revision', 413407,
+	'code', {
+		"Code/PlantOxygen.lua",
+	},
+	'default_options', {
+		CropOxygen = 100,
+	},
+	'saved', 1798569038,
+	'code_hash', 1388583156157627618,
+	'data_size', 28643,
+	'pdx_id', 175221,
+	'pdx_version', "1",
+	'steam_id', "3865960650",
+})
