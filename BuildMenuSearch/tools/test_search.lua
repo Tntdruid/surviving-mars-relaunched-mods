@@ -35,7 +35,13 @@ DefineClass = setmetatable({}, { __newindex = function(_, name, def)
 	_G[name] = setmetatable(def, class_mt)
 	def.class = name
 	def.new = function(_, obj, parent, context)
-		obj = setmetatable(obj or {}, { __index = def })
+		-- __newindex: like PropertyObject in the debug game, for the fields of the mod
+		obj = setmetatable(obj or {}, { __index = def, __newindex = function(o, k, v)
+			if type(k) == "string" and k:find("^BuildMenuSearch_") then
+				error(name .. "." .. k .. " assignment - object should not have dynamic members", 2)
+			end
+			rawset(o, k, v)
+		end })
 		obj.context = context or parent and parent.context
 		local done = {}
 		local function init(c)

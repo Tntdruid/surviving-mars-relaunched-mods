@@ -4,7 +4,7 @@ return PlaceObj('ModDef', {
 	'short_description', "Type a name in the build menu to find a building in any category or submenu.",
 	'tags', set( "TagInterface" ),
 	'image', "Mod/BuildMenuSearchTnt/Images/Logo.png",
-	'last_changes', "First version.",
+	'last_changes', "Opening the build menu no longer shows an error box when the game runs in Mod Editor.",
 	'id', "BuildMenuSearchTnt",
 	'author', "Tntdruid",
 	'version_major', 1,

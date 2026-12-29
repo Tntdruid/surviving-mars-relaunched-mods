@@ -96,7 +96,7 @@ local function CollectItems(menu)
 	return result
 end
 
----- the search
+---- the search. Its fields on the menu use rawset: the debug game asserts when an object gets an unknown member
 
 local function GetField(menu)
 	return rawget(menu, "BuildMenuSearch_edit")
@@ -126,8 +126,8 @@ local function LeaveField(menu)
 end
 
 local function ForgetSearch(menu)
-	menu.BuildMenuSearch_text = false
-	menu.BuildMenuSearch_items = false
+	rawset(menu, "BuildMenuSearch_text", false)
+	rawset(menu, "BuildMenuSearch_items", false)
 	menu.idContainer:SetMinWidth(0)
 	local edit = GetField(menu)
 	if edit and edit:GetText() ~= "" then
@@ -160,8 +160,8 @@ local function Search(menu, text)
 		end
 		return
 	end
-	menu.BuildMenuSearch_items = rawget(menu, "BuildMenuSearch_items") or CollectItems(menu)
-	menu.BuildMenuSearch_text = text
+	rawset(menu, "BuildMenuSearch_items", rawget(menu, "BuildMenuSearch_items") or CollectItems(menu))
+	rawset(menu, "BuildMenuSearch_text", text)
 	menu.category_id = false -- the results have different categories, see RefreshBuilldMenuItem
 	FillInstantly(menu, menu.FillCategoryItems, menu.category)
 	local found = #menu.items > 0
@@ -181,7 +181,7 @@ end
 
 local function CreateResultButtons(menu)
 	local buttons = {}
-	for i, found in ipairs(FindItems(menu.BuildMenuSearch_items, menu.BuildMenuSearch_text)) do
+	for i, found in ipairs(FindItems(rawget(menu, "BuildMenuSearch_items"), rawget(menu, "BuildMenuSearch_text"))) do
 		if i > MAX_RESULTS then
 			break
 		end
@@ -292,8 +292,8 @@ local function AddField(menu)
 			return "break"
 		end
 	end
-	menu.BuildMenuSearch_field = field
-	menu.BuildMenuSearch_edit = edit
+	rawset(menu, "BuildMenuSearch_field", field)
+	rawset(menu, "BuildMenuSearch_edit", edit)
 	SetupField(menu, edit)
 end
 
@@ -314,7 +314,7 @@ end
 local orig_SetVisible = XBuildMenu.SetVisible
 function XBuildMenu:SetVisible(visible, ...)
 	if visible then
-		self.BuildMenuSearch_items = false -- something was built: what is available may have changed
+		rawset(self, "BuildMenuSearch_items", false) -- something was built: what is available may have changed
 	else
 		ReleaseCamera()
 	end
@@ -345,7 +345,7 @@ end
 local orig_GetItems = XBuildMenu.GetItems
 function XBuildMenu:GetItems(...)
 	if IsSearching(self) then
-		self.BuildMenuSearch_items = self.BuildMenuSearch_items or CollectItems(self)
+		rawset(self, "BuildMenuSearch_items", rawget(self, "BuildMenuSearch_items") or CollectItems(self))
 		return CreateResultButtons(self)
 	end
 	return orig_GetItems(self, ...)
@@ -362,7 +362,7 @@ function XBuildMenu:GetSubCategoryTemplates(category_id, ...)
 		return
 	end
 	local variants = {}
-	for _, item in ipairs(self.BuildMenuSearch_items or CollectItems(self)) do
+	for _, item in ipairs(rawget(self, "BuildMenuSearch_items") or CollectItems(self)) do
 		if item.BuildMenuSearch_category == category_id and item.enabled then
 			variants[#variants + 1] = item.name
 		end
